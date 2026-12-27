@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARGUS by Antarctic Lab — Sovereign AI DevSecOps &amp; EU NIS2/DORA Compliance SaaS</title>
+  <meta name="description" content="B2B SaaS platform for Authorized External Security Auditing, Continuous DevSecOps Remediation, and EU NIS2 / DORA / GDPR Art. 32 compliance powered by isolated European sovereign AI." />
+  <meta property="og:title" content="ARGUS by Antarctic Lab — Sovereign AI DevSecOps &amp; NIS2 Compliance" />
+  <meta property="og:description" content="Authorized non-destructive security auditing, CISA KEV prioritization, and boardroom A–F compliance PDFs powered by private open-weights AI on European GPUs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://argus.antarcticlab.dev/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root {
+      --bg-dark: #060b16;
+      --bg-panel: #0d1729;
+      --bg-card: #111f36;
+      --border-dark: rgba(56, 189, 248, 0.22);
+      --border-soft: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-body: #cbd5e1;
+      --cyan-400: #38bdf8;
+      --cyan-500: #0ea5e9;
+      --cyan-600: #0284c7;
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --amber-400: #fbbf24;
+      --red-400: #f87171;
+      --maxw: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 11, 22, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 15px;
+    }
+    .brand span.sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan-400);
+      letter-spacing: 0.1em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+    nav.links a:hover { color: var(--cyan-400); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-panel);
+    }
+    .lang-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+    }
+    .lang-btn.active { background: var(--cyan-500); color: #060b16; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--cyan-500); color: #060b16; border: 1px solid var(--cyan-400); }
+    .btn-primary:hover { background: var(--cyan-400); }
+    .btn-ghost { background: rgba(15, 23, 42, 0.65); color: #f8fafc; border: 1px solid var(--border-dark); }
+    .btn-ghost:hover { border-color: var(--cyan-400); color: var(--cyan-400); }
+    .btn-sm { padding: 8px 14px; font-size: 12.5px; }
+
+    /* Hero */
+    .hero {
+      padding: 74px 0 64px 0;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 14% 78%, rgba(16, 185, 129, 0.09), transparent 36%);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan-400);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--cyan-400); }
+    .hero p.lead {
+      font-size: 17px;
+      color: var(--text-body);
+      margin-bottom: 26px;
+      max-width: 590px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .trust-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border-soft);
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .trust-pill strong { color: var(--emerald-400); }
+
+    /* Report Preview Card */
+    .report-mock {
+      background: #0b1220;
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+    }
+    .report-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 12px;
+    }
+    .report-top {
+      background: linear-gradient(135deg, #0b1220, #132238);
+      color: #fff;
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .grade-sq {
+      background: #10b981;
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .report-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .report-kpi {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 7px 8px;
+    }
+    .report-kpi small {
+      display: block;
+      font-size: 8.5px;
+      text-transform: uppercase;
+      color: #64748b;
+      font-weight: 800;
+    }
+    .report-kpi strong { font-size: 11.5px; color: #0f172a; }
+    .report-auth {
+      background: #ecfeff;
+      border-left: 3px solid #0284c7;
+      padding: 6px 9px;
+      border-radius: 5px;
+      font-size: 10px;
+      color: #0c4a6e;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .report-list { list-style: none; font-size: 11px; line-height: 1.48; }
+    .report-list li { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #f1f5f9; }
+    .report-list li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .b-ok { background: #dcfce7; color: #166534; }
+    .b-med { background: #fef3c7; color: #92400e; }
+    .b-hi { background: #ffedd5; color: #9a3412; }
+
+    /* Sections */
+    section.sec { padding: 72px 0; border-bottom: 1px solid var(--border-soft); }
+    section.sec-alt { background: var(--bg-panel); }
+    .sec-head { max-width: 760px; margin-bottom: 38px; }
+    .sec-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-400);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-size: clamp(25px, 3vw, 34px);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+    .sec-head p { color: var(--text-muted); font-size: 15.5px; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card-glow { border-color: var(--border-dark); }
+    .card-num {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan-400);
+      font-weight: 900;
+      font-size: 13px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 13.8px; color: var(--text-body); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-dark); }
+    table.cmp { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: 13.5px; }
+    table.cmp th, table.cmp td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border-soft); }
+    table.cmp th { background: #0a1426; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan-400); }
+    table.cmp td:last-child { background: rgba(14, 165, 233, 0.08); font-weight: 700; color: #ffffff; }
+    .ok-ic { color: var(--emerald-400); font-weight: 900; }
+    .no-ic { color: var(--red-400); font-weight: 900; }
+
+    /* Pricing */
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      border-color: var(--cyan-400);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.16) 0%, var(--bg-card) 55%);
+    }
+    .price-tier { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan-400); }
+    .price-val { font-size: 32px; font-weight: 900; margin: 10px 0 2px 0; color: #fff; }
+    .price-val small { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .price-std { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
+    .price-ul { list-style: none; font-size: 13px; color: var(--text-body); margin-bottom: 20px; }
+    .price-ul li { padding: 5px 0 5px 18px; position: relative; }
+    .price-ul li::before { content: "✓"; color: var(--emerald-400); font-weight: 900; position: absolute; left: 0; }
+
+    /* Charter Banner */
+    .charter {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(14, 165, 233, 0.1));
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 16px;
+      padding: 28px 30px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: #040811;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--cyan-400); }
+
+    /* Language visibility */
+    body[data-lang="en"] .lang-es { display: none !important; }
+    body[data-lang="es"] .lang-en { display: none !important; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-4, .grid-3, .grid-2, .charter { grid-template-columns: 1fr; }
+      nav.links { display: none; }
+    }
+  </style>
+</head>
+<body data-lang="en">
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 120 150" width="28" height="35" aria-hidden="true">
+          <polygon points="10,20 55,14 70,22 66,34 45,35" fill="#FFFFFF"/>
+          <polygon points="44,39 67,39 86,68 95,108 82,118 76,142 40,142 34,118 22,108 32,68" fill="#FFFFFF"/>
+          <polygon points="55,44 71,62 55,126 39,62" fill="#060B16"/>
+          <polygon points="43,36 68,36 55,43" fill="#38BDF8"/>
+        </svg>
+        <span>ARGUS</span>
+        <span class="sub">BY ANTARCTIC LAB</span>
+      </a>
+
+      <nav class="links">
+        <a href="#architecture"><span class="lang-en">Architecture</span><span class="lang-es">Arquitectura</span></a>
+        <a href="#sovereign-ai"><span class="lang-en">Sovereign AI</span><span class="lang-es">IA Soberana</span></a>
+        <a href="#compliance"><span class="lang-en">NIS2 &amp; DORA</span><span class="lang-es">NIS2 y DORA</span></a>
+        <a href="#pricing"><span class="lang-en">Pricing</span><span class="lang-es">Planes</span></a>
+        <a href="#contact"><span class="lang-en">Contact</span><span class="lang-es">Contacto</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+        </div>
+        <a href="/demo-report.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          <span class="lang-en">Sample PDF</span>
+          <span class="lang-es">Ver PDF Demo</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="lang-en">European B2B SaaS · Sovereign AI DevSecOps &amp; Compliance</span>
+          <span class="lang-es">SaaS B2B Europeo · DevSecOps e IA Soberana Privada</span>
+        </div>
+
+        <h1 class="lang-en">Authorized Security Auditing &amp; <span>NIS2 / DORA</span> Compliance—Powered by Private Sovereign AI.</h1>
+        <h1 class="lang-es">Auditoría Defensiva Autorizada y Cumplimiento <span>NIS2 / DORA</span> con IA Soberana Privada.</h1>
+
+        <p class="lead lang-en">
+          ARGUS automates non-destructive external perimeter verification, CISA KEV prioritization, and boardroom A–F compliance reporting for European SMEs and mid-market enterprises—running self-hosted open-weights models on isolated European GPUs with zero external API leakage.
+        </p>
+        <p class="lead lang-es">
+          ARGUS automatiza la auditoría perimetral no destructiva, el cruce determinista con CISA KEV y los informes ejecutivos A–F para pymes y empresas reguladas en Europa—ejecutando modelos open-weights en GPUs europeas aisladas con cero fuga de datos a terceros.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="/demo-report.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+            <span class="lang-en">Download Sample A–F Report (PDF)</span>
+            <span class="lang-es">Descargar Informe Ejecutivo Demo (PDF)</span>
+          </a>
+          <a href="https://calendly.com/andreumartintorres-amt/new-meeting" target="_blank" rel="noopener" class="btn btn-ghost">
+            <span class="lang-en">Request Authorized Pilot</span>
+            <span class="lang-es">Solicitar Piloto Autorizado</span>
+          </a>
+        </div>
+
+        <div class="trust-pills">
+          <span class="trust-pill"><strong>✓</strong> <span class="lang-en">Zero External LLM Egress</span><span class="lang-es">0 Fuga a APIs Externas</span></span>
+          <span class="trust-pill"><strong>✓</strong> <span class="lang-en">SHA-256 Written Authorization Gate</span><span class="lang-es">Autorización Escrita SHA-256</span></span>
+          <span class="trust-pill"><strong>✓</strong> <span class="lang-en">Deterministic CISA KEV Core</span><span class="lang-es">Motor Determinista CISA KEV</span></span>
+          <span class="trust-pill"><strong>✓</strong> <span class="lang-en">EU Data Residency</span><span class="lang-es">Soberanía de Datos UE</span></span>
+        </div>
+      </div>
+
+      <!-- Executive PDF Visual Preview -->
+      <div class="report-mock">
+        <div class="report-sheet">
+          <div class="report-top">
+            <div>
+              <div style="font-size:8.5px;color:#38bdf8;font-weight:800;letter-spacing:0.1em;">ANTARCTIC LAB · ARGUS EXECUTIVE REPORT</div>
+              <div style="font-size:14px;font-weight:800;margin-top:2px;">
+                <span class="lang-en">External Security &amp; NIS2 Diligence Brief</span>
+                <span class="lang-es">Informe Ejecutivo de Perímetro y Diligencia NIS2</span>
+              </div>
+              <div style="font-size:10px;color:#cbd5e1;margin-top:2px;">demo.antarcticlab.local · Authorized Non-Destructive Sandbox</div>
+            </div>
+            <div class="grade-sq">
+              <span style="font-size:24px;line-height:1;">A</span>
+              <span style="font-size:9px;">94/100</span>
+            </div>
+          </div>
+
+          <div class="report-kpis">
+            <div class="report-kpi"><small>COMPLIANCE</small><strong>NIS2 · DORA · GDPR</strong></div>
+            <div class="report-kpi"><small>EVIDENCE LEDGER</small><strong>100% Verified</strong></div>
+            <div class="report-kpi"><small>AI RUNTIME</small><strong style="color:#059669;">EU Private GPU</strong></div>
+          </div>
+
+          <div class="report-auth">
+            AUTH-DEMO-VERIFIED · ScopeGuard Active · Anti-SSRF &amp; Anti-Prompt-Injection
+          </div>
+
+          <ul class="report-list">
+            <li><span class="badge b-ok">OK</span> <strong>TLS 1.3 &amp; HSTS Preload:</strong> Valid certificate (&gt;60 days), strong cipher suite verified.</li>
+            <li><span class="badge b-hi">HIGH</span> <strong>DMARC Policy Enforcement:</strong> Copy-paste DNS <code>TXT _dmarc</code> record ready for Cloudflare / Arsys / IONOS.</li>
+            <li><span class="badge b-med">MED</span> <strong>HTTP Security Headers:</strong> Ready-to-deploy CSP, X-Frame-Options &amp; Referrer-Policy block.</li>
+          </ul>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px 2px 4px;font-size:11.5px;color:#94a3b8;">
+          <span>Generated by ARGUS TRL-6 Engine (34/34 automated tests passing)</span>
+          <a href="/demo-report.pdf" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">Open PDF →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="sec sec-alt" id="architecture">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="lang-en">01 · Governance-First Architecture</span><span class="lang-es">01 · Arquitectura Defensiva por Diseño</span></div>
+        <h2 class="lang-en">Four-Stage Zero-Leakage DevSecOps &amp; EASM Pipeline</h2>
+        <h2 class="lang-es">Pipeline Defensivo de 4 Capas con Cero Fuga de Datos</h2>
+        <p class="lang-en">Every external audit strictly separates deterministic verification from sovereign GPU reasoning—eliminating hallucinations and unauthorized scans at the code level.</p>
+        <p class="lang-es">Cada auditoría separa estrictamente la verificación técnica determinista de la síntesis en GPU soberana—eliminando alucinaciones y escaneos no autorizados desde el código.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card card-glow">
+          <div class="card-num">01</div>
+          <h3><span class="lang-en">Written Authorization Gate</span><span class="lang-es">Compuerta de Autorización</span></h3>
+          <p class="lang-en">Hard-enforces cryptographic SHA-256 written domain ownership authorization and <code>non_destructive_only=True</code> before a single probe runs.</p>
+          <p class="lang-es">Exige autorización escrita verificable con sello SHA-256 y alcance estrictamente no destructivo antes de lanzar cualquier comprobación.</p>
+          <div class="tags"><span class="tag">CommercialDemoGate</span><span class="tag">ScopeGuard</span></div>
+        </div>
+
+        <div class="card card-glow">
+          <div class="card-num">02</div>
+          <h3><span class="lang-en">Non-Destructive Telemetry</span><span class="lang-es">Telemetría No Destructiva</span></h3>
+          <p class="lang-en">Rate-capped DNS (SPF/DKIM/DMARC), TLS lifecycle, OWASP/ENS HTTP headers, lookalike domain radar, and anti-prompt-injection evidence ledger.</p>
+          <p class="lang-es">Comprobación controlada de DNS (SPF/DKIM/DMARC), TLS/SSL, cabeceras OWASP/ENS, dominios clónicos y libro mayor de evidencias sanitizado.</p>
+          <div class="tags"><span class="tag">AuditBudget</span><span class="tag">EvidenceLedger</span><span class="tag">CISA KEV</span></div>
+        </div>
+
+        <div class="card card-glow" style="border-color:rgba(52,211,153,0.45);">
+          <div class="card-num" style="background:rgba(16,185,129,0.2);color:#34d399;">03</div>
+          <h3><span class="lang-en">Isolated EU GPU Inference</span><span class="lang-es">Clúster GPU Soberano UE</span></h3>
+          <p class="lang-en">Self-hosted open-weights models (DeepSeek-R1 &amp; Qwen2.5-Coder) served via vLLM and NVIDIA TensorRT-LLM inside private European VPCs.</p>
+          <p class="lang-es">Modelos open-weights auto-alojados (DeepSeek-R1 y Qwen2.5-Coder) sobre vLLM y NVIDIA TensorRT-LLM en VPC europea aislada.</p>
+          <div class="tags"><span class="tag">vLLM FP8/AWQ</span><span class="tag">NVIDIA L40S/H100</span><span class="tag">Qdrant RAG</span></div>
+        </div>
+
+        <div class="card card-glow">
+          <div class="card-num">04</div>
+          <h3><span class="lang-en">Executive Compliance Delivery</span><span class="lang-es">Entrega Ejecutiva y Portal</span></h3>
+          <p class="lang-en">Produces boardroom A–F PDF reports, copy-paste DNS/Nginx patches, continuous baseline-diff alerts, and monthly NIS2 client portal archives.</p>
+          <p class="lang-es">Genera informes ejecutivos PDF A–F, parches DNS/Nginx de copia y pega, alertas ante cambios de exposición y portal histórico NIS2.</p>
+          <div class="tags"><span class="tag">A–F PDF</span><span class="tag">Argus Vigía</span><span class="tag">CI/CD PRs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOVEREIGN AI COMPARISON -->
+  <section class="sec" id="sovereign-ai">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="lang-en">02 · Sovereign AI Infrastructure</span><span class="lang-es">02 · Infraestructura de IA Soberana</span></div>
+        <h2 class="lang-en">Why Regulated European Enterprises Choose Isolated Open-Weights GPUs</h2>
+        <h2 class="lang-es">Por qué las empresas reguladas europeas exigen IA Soberana en GPUs aisladas</h2>
+        <p class="lang-en">Built for European data residency from day one: client security telemetry, configurations, and vulnerability evidence never touch public third-party LLM APIs.</p>
+        <p class="lang-es">Diseñado desde el día uno para soberanía europea del dato: la telemetría de seguridad, configuraciones y evidencias jamás salen a APIs públicas de terceros.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th><span class="lang-en">Compliance &amp; Engineering Requirement</span><span class="lang-es">Requisito Técnico y Normativo</span></th>
+              <th><span class="lang-en">Public Third-Party LLM APIs</span><span class="lang-es">APIs Públicas de IA de Terceros</span></th>
+              <th>ARGUS Sovereign GPU Stack (vLLM / NVIDIA)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EU Data Residency (NIS2 / DORA / GDPR Art. 32)</strong></td>
+              <td><span class="no-ic">✗</span> Cross-border API egress &amp; sub-processors</td>
+              <td><span class="ok-ic">✓</span> 100% EU-isolated VPC GPU nodes (zero external egress)</td>
+            </tr>
+            <tr>
+              <td><strong>Zero External Model Training Guarantee</strong></td>
+              <td><span class="no-ic">✗</span> Contractual / audit friction for DPOs</td>
+              <td><span class="ok-ic">✓</span> Architecturally impossible + ephemeral KV-cache scrub</td>
+            </tr>
+            <tr>
+              <td><strong>Authorized CVE &amp; Security Patch Synthesis</strong></td>
+              <td><span class="no-ic">✗</span> False-positive refusals on security code</td>
+              <td><span class="ok-ic">✓</span> Deterministic CISA KEV + open-weights DeepSeek-R1 / Qwen2.5-Coder</td>
+            </tr>
+            <tr>
+              <td><strong>Prompt-Injection Protection on Untrusted Telemetry</strong></td>
+              <td><span class="no-ic">✗</span> Raw HTML/header ingestion risk</td>
+              <td><span class="ok-ic">✓</span> Pre-LLM sanitization (<code>sanitize_untrusted_text</code>) + NeMo Guardrails roadmap</td>
+            </tr>
+            <tr>
+              <td><strong>SME &amp; Mid-Market Total Cost of Ownership</strong></td>
+              <td>UpGuard (~$1,667/mo) / Detectify (~€5k/yr)</td>
+              <td><span class="ok-ic">✓</span> 80% lower TCO (&lt;€0.015 inference cost/report with vLLM batching)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section class="sec sec-alt" id="compliance">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="lang-en">03 · Regulatory Alignment</span><span class="lang-es">03 · Cumplimiento Normativo</span></div>
+        <h2 class="lang-en">Built for NIS2 Supply Chains, DORA Operational Resilience &amp; Cyber Insurance</h2>
+        <h2 class="lang-es">Alineado con NIS2, Reglamento DORA, Art. 32 RGPD y Ciberseguros</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>EU NIS2 Directive (2022/2555)</h3>
+          <p class="lang-en">Generates periodic, auditable evidence of external perimeter diligence (Art. 20–21) that SME suppliers can deliver directly to enterprise buyers and board directors.</p>
+          <p class="lang-es">Genera evidencias periódicas y auditables de diligencia técnica (Art. 20–21) listas para entregar a clientes corporativos, dirección y auditorías de cadena de suministro.</p>
+        </div>
+        <div class="card">
+          <h3>Cyber Insurance 5-Control Readiness</h3>
+          <p class="lang-en">Continuously validates valid TLS/SSL (&gt;14 days), SPF &amp; DMARC anti-invoice-fraud protection, absence of active lookalike mail domains, and ongoing monitoring baselines.</p>
+          <p class="lang-es">Valida de forma continua certificados SSL (&gt;14 días), escudo SPF/DMARC anti-fraude de facturas (BEC), ausencia de dominios clónicos con MX y registro mensual histórico.</p>
+        </div>
+        <div class="card">
+          <h3>GDPR Art. 32 &amp; Spanish ENS / LSSI</h3>
+          <p class="lang-en">Maps technical misconfigurations to Spanish AEPD fine benchmarks, LSSI-CE Art. 10/22 legal notices, and CCN-CERT / OWASP hardening standards in plain executive language.</p>
+          <p class="lang-es">Traduce desviaciones técnicas a baremos de la AEPD, requisitos LSSI-CE y guías CCN-CERT/ENS en un lenguaje claro que cualquier gerente entiende en 2 minutos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec" id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker"><span class="lang-en">04 · Transparent B2B SaaS Plans</span><span class="lang-es">04 · Planes B2B y Programa Piloto</span></div>
+        <h2 class="lang-en">Start with an Authorized Pilot, Scale to Continuous Sovereign Protection</h2>
+        <h2 class="lang-es">Empieza con un Piloto Autorizado y Escala a Vigilancia Continua 24/7</h2>
+        <p class="lang-en">Every plan requires prior written authorization from the domain owner and operates strictly non-destructively.</p>
+        <p class="lang-es">Todos los planes exigen autorización previa por escrito del titular del dominio y operan de forma 100 % no destructiva.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="price-card">
+          <div>
+            <div class="price-tier">Pack A · Pilot</div>
+            <h3 style="margin-top:6px;">Web Perimeter Checkup</h3>
+            <div class="price-val">€190 <small>one-off</small></div>
+            <div class="price-std">Standard rate: €390–€500</div>
+            <ul class="price-ul">
+              <li>Authorized HTTP/CSP/HSTS &amp; TLS audit</li>
+              <li>DNS anti-spoofing (SPF/DMARC) review</li>
+              <li>Boardroom A–F Executive PDF Report</li>
+              <li>20-min prioritized remediation walkthrough</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-ghost btn-sm"><span class="lang-en">Request Pilot A</span><span class="lang-es">Solicitar Pack A</span></a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <div class="price-tier">Pack B · Most Popular</div>
+            <h3 style="margin-top:6px;">Checkup + Guided Hardening</h3>
+            <div class="price-val">€350 <small>one-off</small></div>
+            <div class="price-std">Standard rate: €750</div>
+            <ul class="price-ul">
+              <li>Everything in Pack A</li>
+              <li>Guided SPF/DKIM/DMARC implementation</li>
+              <li>Security headers &amp; env config hardening</li>
+              <li>Post-fix verification &amp; updated A–F PDF</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-primary btn-sm"><span class="lang-en">Request Pilot B</span><span class="lang-es">Solicitar Pack B</span></a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div class="price-tier">Pack C · Recurring SaaS</div>
+            <h3 style="margin-top:6px;">Argus Vigía 24/7</h3>
+            <div class="price-val">€79 <small>/ mo</small></div>
+            <div class="price-std">Standard rate: €149 / mo</div>
+            <ul class="price-ul">
+              <li>Automated monthly perimeter monitoring</li>
+              <li>Instant alerts for SSL expiry or DNS drift</li>
+              <li>Brand lookalike domain (MX) radar</li>
+              <li>Monthly NIS2 &amp; Cyber Insurance PDF vault</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-ghost btn-sm"><span class="lang-en">Start Monitoring</span><span class="lang-es">Activar Vigía 24/7</span></a>
+        </div>
+
+        <div class="price-card" style="border-color:rgba(56,189,248,0.35);">
+          <div>
+            <div class="price-tier">Enterprise · Sovereign AI</div>
+            <h3 style="margin-top:6px;">DevSecOps Private VPC</h3>
+            <div class="price-val">€490+ <small>/ mo</small></div>
+            <div class="price-std">Custom €490–€1,490 / mo</div>
+            <ul class="price-ul">
+              <li>Dedicated isolated EU GPU inference</li>
+              <li>CI/CD GitHub &amp; GitLab PR remediation</li>
+              <li>Multi-domain NIS2 / DORA compliance hub</li>
+              <li>Custom sector LoRA &amp; SIEM webhooks</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-ghost btn-sm"><span class="lang-en">Book Architecture Call</span><span class="lang-es">Hablar con Arquitectura</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESPONSIBLE AUDITING CHARTER & CONTACT -->
+  <section class="sec sec-alt" id="contact">
+    <div class="container">
+      <div class="charter">
+        <div>
+          <div class="sec-kicker" style="color:var(--emerald-400);">Responsible Defensive Auditing Charter</div>
+          <h2 style="font-size:24px;font-weight:850;margin-bottom:10px;">
+            <span class="lang-en">100% Authorized. 100% Non-Destructive. Zero Unauthorized Scanning.</span>
+            <span class="lang-es">100 % Autorizado. 100 % No Destructivo. Cero Escaneos sin Permiso.</span>
+          </h2>
+          <p style="font-size:14px;color:var(--text-body);margin-bottom:16px;">
+            <span class="lang-en">ARGUS strictly enforces written domain authorization at the software level via <code>CommercialDemoGate</code>. Public demonstrations run exclusively against Antarctic Lab's isolated local sandbox. Contact us in Barcelona to request a sample report or initiate an authorized pilot.</span>
+            <span class="lang-es">ARGUS exige autorización escrita verificable a nivel de código mediante <code>CommercialDemoGate</code>. Las demos públicas se ejecutan exclusivamente contra nuestro entorno sandbox local aislado. Contáctanos en Barcelona para solicitar una demo o iniciar un piloto autorizado.</span>
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="mailto:andreu@antarcticlab.dev?subject=ARGUS%20Authorized%20Pilot%20Inquiry" class="btn btn-primary">andreu@antarcticlab.dev</a>
+            <a href="https://calendly.com/andreumartintorres-amt/new-meeting" target="_blank" rel="noopener" class="btn btn-ghost">
+              <span class="lang-en">Book 15-Min Technical Demo</span>
+              <span class="lang-es">Agendar Demo Técnica (15 min)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card" style="background:#0b1220;border-color:var(--border-dark);">
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:var(--cyan-400);text-transform:uppercase;margin-bottom:10px;">Antarctic Lab · HQ</div>
+          <div style="font-size:14px;line-height:1.85;color:var(--text-body);">
+            <div><strong style="color:#fff;">Product:</strong> ARGUS Sovereign AI DevSecOps</div>
+            <div><strong style="color:#fff;">Founder:</strong> Andreu Martín Torres</div>
+            <div><strong style="color:#fff;">Location:</strong> Barcelona, Spain (EU)</div>
+            <div><strong style="color:#fff;">Email:</strong> <a href="mailto:andreu@antarcticlab.dev" style="color:var(--cyan-400);">andreu@antarcticlab.dev</a></div>
+            <div><strong style="color:#fff;">Phone:</strong> +34 654 101 013</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#f8fafc;">ARGUS by Antarctic Lab</strong> · Sovereign AI DevSecOps &amp; EU NIS2/DORA Compliance · Barcelona, Spain · © 2026–2027
+      </div>
+      <div class="footer-links">
+        <a href="/demo-report.pdf" target="_blank" rel="noopener">Sample PDF Report</a>
+        <a href="/privacy">Privacy &amp; Data Sovereignty</a>
+        <a href="/terms">Authorized Auditing Terms</a>
+        <a href="/.well-known/security.txt">security.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      try { localStorage.setItem('argus_lang', lang); } catch (e) {}
+    }
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('lang');
+      if (q === 'es' || q === 'en') { setLang(q); return; }
+      try {
+        const saved = localStorage.getItem('argus_lang');
+        if (saved === 'es' || saved === 'en') setLang(saved);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
