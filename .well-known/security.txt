@@ -1,5 +1,5 @@
-Contact: mailto:andreu@antarcticlab.dev
+Contact: mailto:security@argussec.eu
 Preferred-Languages: en, es, ca
-Canonical: https://argus.antarcticlab.dev/.well-known/security.txt
-Policy: https://argus.antarcticlab.dev/terms
+Canonical: https://argussec.eu/.well-known/security.txt
+Policy: https://argussec.eu/terms
 Expires: 2027-12-31T23:59:59.000Z
