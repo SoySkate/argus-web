@@ -28,105 +28,206 @@
       --amber-400: #fbbf24;
       --red-400: #f87171;
       --maxw: 1140px;
+      --nav-h: 70px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg-dark);
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    code {
+      font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    section[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
     /* Navbar */
     header.nav {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(6, 11, 22, 0.86);
+      z-index: 60;
+      background: rgba(6, 11, 22, 0.92);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
-      gap: 16px;
+      min-height: var(--nav-h);
+      gap: 14px;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       font-weight: 800;
       letter-spacing: 0.08em;
       font-size: 15px;
+      flex-shrink: 0;
+      min-width: 0;
     }
+    .brand svg { flex-shrink: 0; display: block; }
+    .brand-name { white-space: nowrap; }
     .brand span.sub {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--cyan-400);
-      letter-spacing: 0.1em;
-      padding: 2px 8px;
+      letter-spacing: 0.09em;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.3);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     nav.links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text-body);
     }
+    nav.links a {
+      white-space: nowrap;
+      padding: 6px 2px;
+      transition: color 0.15s ease;
+    }
     nav.links a:hover { color: var(--cyan-400); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
     .lang-toggle {
       display: inline-flex;
       border: 1px solid var(--border-dark);
-      border-radius: 8px;
+      border-radius: 9px;
       overflow: hidden;
       background: var(--bg-panel);
+      flex-shrink: 0;
     }
     .lang-btn {
       background: transparent;
       color: var(--text-muted);
       border: none;
-      padding: 6px 10px;
-      font-size: 11.5px;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 8px 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       letter-spacing: 0.06em;
+      line-height: 1;
+      transition: background 0.15s ease, color 0.15s ease;
     }
     .lang-btn.active { background: var(--cyan-500); color: #060b16; }
+
+    /* Mobile / Tablet Menu Toggle */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-dark);
+      color: var(--text-main);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .menu-toggle:hover { border-color: var(--cyan-400); background: rgba(14, 165, 233, 0.12); }
+    .menu-toggle svg { display: block; }
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-soft);
+      background: rgba(6, 11, 22, 0.98);
+      padding: 14px 0 20px 0;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .mobile-nav-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-body);
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .mobile-nav-links a:hover,
+    .mobile-nav-links a:active {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.22);
+      color: var(--cyan-400);
+    }
+    .mobile-drawer-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
 
     /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       gap: 8px;
+      min-height: 44px;
       padding: 11px 20px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 700;
+      line-height: 1.25;
       transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
       cursor: pointer;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: var(--cyan-500); color: #060b16; border: 1px solid var(--cyan-400); }
     .btn-primary:hover { background: var(--cyan-400); }
-    .btn-ghost { background: rgba(15, 23, 42, 0.65); color: #f8fafc; border: 1px solid var(--border-dark); }
+    .btn-ghost { background: rgba(15, 23, 42, 0.72); color: #f8fafc; border: 1px solid var(--border-dark); }
     .btn-ghost:hover { border-color: var(--cyan-400); color: var(--cyan-400); }
-    .btn-sm { padding: 8px 14px; font-size: 12.5px; }
+    .btn-sm { min-height: 40px; padding: 9px 15px; font-size: 13px; white-space: nowrap; }
+    .btn-block { width: 100%; }
 
     /* Hero */
     .hero {
-      padding: 74px 0 64px 0;
+      padding: 68px 0 60px 0;
       background:
         radial-gradient(circle at 82% 16%, rgba(56, 189, 248, 0.16), transparent 42%),
         radial-gradient(circle at 14% 78%, rgba(16, 185, 129, 0.09), transparent 36%);
@@ -134,54 +235,64 @@
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 40px;
       align-items: center;
     }
+    .hero-copy, .report-mock { min-width: 0; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
+      line-height: 1.4;
       color: var(--cyan-400);
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       margin-bottom: 18px;
+      max-width: 100%;
     }
     .hero h1 {
-      font-size: clamp(32px, 4.2vw, 48px);
+      font-size: clamp(28px, 4.2vw, 46px);
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.12;
       letter-spacing: -0.025em;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      overflow-wrap: break-word;
     }
     .hero h1 span { color: var(--cyan-400); }
     .hero p.lead {
-      font-size: 17px;
+      font-size: 16.5px;
       color: var(--text-body);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       max-width: 590px;
     }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
     .trust-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       font-size: 12px;
       color: var(--text-muted);
     }
     .trust-pill {
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.72);
       border: 1px solid var(--border-soft);
       font-weight: 600;
       color: #e2e8f0;
+      line-height: 1.35;
     }
     .trust-pill strong { color: var(--emerald-400); }
 
@@ -204,18 +315,37 @@
       background: linear-gradient(135deg, #0b1220, #132238);
       color: #fff;
       border-radius: 9px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+    }
+    .report-top-text { min-width: 0; }
+    .report-brand-kicker {
+      font-size: 8.5px;
+      color: #38bdf8;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    .report-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+    .report-host {
+      font-size: 10px;
+      color: #cbd5e1;
+      margin-top: 3px;
+      overflow-wrap: anywhere;
     }
     .grade-sq {
       background: #10b981;
       color: #fff;
-      width: 52px;
-      height: 52px;
-      border-radius: 9px;
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -225,7 +355,7 @@
     }
     .report-kpis {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin: 10px 0;
     }
@@ -233,7 +363,8 @@
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 7px;
-      padding: 7px 8px;
+      padding: 8px 9px;
+      min-width: 0;
     }
     .report-kpi small {
       display: block;
@@ -241,20 +372,34 @@
       text-transform: uppercase;
       color: #64748b;
       font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
     }
-    .report-kpi strong { font-size: 11.5px; color: #0f172a; }
+    .report-kpi strong {
+      display: block;
+      font-size: 11px;
+      color: #0f172a;
+      line-height: 1.3;
+    }
     .report-auth {
       background: #ecfeff;
       border-left: 3px solid #0284c7;
-      padding: 6px 9px;
+      padding: 7px 10px;
       border-radius: 5px;
       font-size: 10px;
       color: #0c4a6e;
       font-weight: 700;
       margin-bottom: 10px;
+      line-height: 1.4;
+      overflow-wrap: break-word;
     }
-    .report-list { list-style: none; font-size: 11px; line-height: 1.48; }
-    .report-list li { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #f1f5f9; }
+    .report-list { list-style: none; font-size: 11.2px; line-height: 1.5; }
+    .report-list li {
+      margin-bottom: 7px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #f1f5f9;
+      overflow-wrap: break-word;
+    }
     .report-list li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .badge {
       display: inline-block;
@@ -263,15 +408,33 @@
       font-size: 9px;
       font-weight: 800;
       margin-right: 4px;
+      vertical-align: middle;
     }
     .b-ok { background: #dcfce7; color: #166534; }
     .b-med { background: #fef3c7; color: #92400e; }
     .b-hi { background: #ffedd5; color: #9a3412; }
+    .report-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 11px 4px 2px 4px;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .report-foot a {
+      color: #38bdf8;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .report-foot a:hover { text-decoration: underline; }
 
     /* Sections */
-    section.sec { padding: 72px 0; border-bottom: 1px solid var(--border-soft); }
+    section.sec { padding: 68px 0; border-bottom: 1px solid var(--border-soft); }
     section.sec-alt { background: var(--bg-panel); }
-    .sec-head { max-width: 760px; margin-bottom: 38px; }
+    .sec-head { max-width: 760px; margin-bottom: 34px; }
     .sec-kicker {
       font-size: 11.5px;
       font-weight: 800;
@@ -281,7 +444,7 @@
       margin-bottom: 8px;
     }
     .sec-head h2 {
-      font-size: clamp(25px, 3vw, 34px);
+      font-size: clamp(23px, 3vw, 34px);
       font-weight: 850;
       letter-spacing: -0.02em;
       line-height: 1.18;
@@ -290,20 +453,23 @@
     .sec-head p { color: var(--text-muted); font-size: 15.5px; }
 
     /* Cards & Grids */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 22px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
     .card-glow { border-color: var(--border-dark); }
     .card-num {
       display: inline-flex;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       background: rgba(56, 189, 248, 0.15);
       color: var(--cyan-400);
@@ -313,25 +479,52 @@
       justify-content: center;
       margin-bottom: 12px;
     }
-    .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
-    .card p { font-size: 13.8px; color: var(--text-body); }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+    .card p { font-size: 14px; color: var(--text-body); overflow-wrap: break-word; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 14px; }
     .tag {
-      font-family: Consolas, monospace;
+      font-family: Consolas, ui-monospace, monospace;
       font-size: 11px;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 6px;
       background: rgba(56, 189, 248, 0.12);
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.25);
+      max-width: 100%;
     }
 
     /* Comparison Table */
-    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-dark); }
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-card);
+    }
     table.cmp { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: 13.5px; }
-    table.cmp th, table.cmp td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border-soft); }
-    table.cmp th { background: #0a1426; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan-400); }
+    table.cmp th, table.cmp td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    table.cmp tbody tr:last-child td { border-bottom: none; }
+    table.cmp th {
+      background: #0a1426;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan-400);
+    }
     table.cmp td:last-child { background: rgba(14, 165, 233, 0.08); font-weight: 700; color: #ffffff; }
+    .cmp-mobile-lbl {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
     .ok-ic { color: var(--emerald-400); font-weight: 900; }
     .no-ic { color: var(--red-400); font-weight: 900; }
 
@@ -344,18 +537,21 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
     }
     .price-card.featured {
       border-color: var(--cyan-400);
       background: linear-gradient(180deg, rgba(14, 165, 233, 0.16) 0%, var(--bg-card) 55%);
     }
+    .price-card h3 { margin-top: 6px; font-size: 18px; font-weight: 800; line-height: 1.25; }
     .price-tier { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan-400); }
-    .price-val { font-size: 32px; font-weight: 900; margin: 10px 0 2px 0; color: #fff; }
+    .price-val { font-size: 32px; font-weight: 900; margin: 10px 0 2px 0; color: #fff; line-height: 1.1; }
     .price-val small { font-size: 13px; font-weight: 600; color: var(--text-muted); }
     .price-std { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
-    .price-ul { list-style: none; font-size: 13px; color: var(--text-body); margin-bottom: 20px; }
-    .price-ul li { padding: 5px 0 5px 18px; position: relative; }
+    .price-ul { list-style: none; font-size: 13.5px; color: var(--text-body); margin-bottom: 22px; }
+    .price-ul li { padding: 5px 0 5px 20px; position: relative; line-height: 1.45; }
     .price-ul li::before { content: "✓"; color: var(--emerald-400); font-weight: 900; position: absolute; left: 0; }
+    .price-card .btn { width: 100%; min-height: 44px; font-size: 13.5px; padding: 10px 16px; }
 
     /* Charter Banner */
     .charter {
@@ -364,15 +560,35 @@
       border-radius: 16px;
       padding: 28px 30px;
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
       gap: 24px;
       align-items: center;
     }
+    .charter > div { min-width: 0; }
+    .charter h2 { font-size: clamp(21px, 2.5vw, 25px); font-weight: 850; line-height: 1.25; margin-bottom: 10px; }
+    .charter-copy { font-size: 14.5px; color: var(--text-body); margin-bottom: 18px; }
+    .charter-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hq-card {
+      background: #0b1220;
+      border-color: var(--border-dark);
+    }
+    .hq-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--cyan-400);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hq-list { font-size: 14px; line-height: 1.85; color: var(--text-body); overflow-wrap: break-word; }
+    .hq-list strong { color: #fff; }
+    .hq-list a { color: var(--cyan-400); }
+    .hq-list a:hover { text-decoration: underline; }
 
     /* Footer */
     footer {
-      padding: 40px 0;
-      font-size: 12.5px;
+      padding: 36px 0;
+      font-size: 13px;
       color: var(--text-muted);
       background: #040811;
     }
@@ -381,18 +597,168 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 16px 24px;
     }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links {
+      display: flex;
+      gap: 10px 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .footer-links a {
+      padding: 6px 0;
+      display: inline-block;
+      transition: color 0.15s ease;
+    }
     .footer-links a:hover { color: var(--cyan-400); }
 
     /* Language visibility */
     body[data-lang="en"] .lang-es { display: none !important; }
     body[data-lang="es"] .lang-en { display: none !important; }
 
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS (Tablet Landscape, Tablet Portrait, Mobile)
+       ============================================================ */
+
+    /* Small Laptop & Landscape Tablet (<= 1120px) */
+    @media (max-width: 1120px) {
+      .container { padding: 0 22px; }
+      nav.links { gap: 15px; font-size: 13px; }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+        gap: 28px;
+      }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .report-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .report-kpi { padding: 7px; }
+      .report-kpi strong { font-size: 10.5px; }
+    }
+
+    /* Tablet Portrait (<= 960px) */
     @media (max-width: 960px) {
-      .hero-grid, .grid-4, .grid-3, .grid-2, .charter { grid-template-columns: 1fr; }
       nav.links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero { padding: 48px 0 50px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero p.lead { max-width: none; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .grid-3 > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .charter {
+        grid-template-columns: 1fr;
+        padding: 24px 22px;
+        gap: 20px;
+      }
+      section.sec { padding: 56px 0; }
+      .sec-head { margin-bottom: 28px; }
+    }
+
+    /* Large Phone / Phablet (<= 680px) */
+    @media (max-width: 680px) {
+      :root { --nav-h: 64px; }
+      .container { padding: 0 16px; }
+      .brand { gap: 8px; font-size: 14.5px; }
+      .brand span.sub { display: none; }
+      .nav-pdf-btn { display: none; }
+      .nav-actions { gap: 8px; }
+
+      .hero { padding: 34px 0 42px 0; }
+      .eyebrow {
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        border-radius: 10px;
+        padding: 6px 11px;
+        margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(26px, 7.2vw, 34px); margin-bottom: 14px; }
+      .hero p.lead { font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+      .hero-ctas { flex-direction: column; gap: 10px; margin-bottom: 20px; }
+      .hero-ctas .btn { width: 100%; min-height: 46px; }
+
+      .trust-pills { gap: 7px; font-size: 11.5px; }
+      .trust-pill { padding: 5px 9px; }
+
+      .report-mock { padding: 12px; border-radius: 15px; }
+      .report-sheet { padding: 13px; }
+      .report-top { padding: 11px 12px; gap: 10px; }
+      .report-title { font-size: 13px; }
+      .grade-sq { width: 48px; height: 48px; }
+      .report-kpis { grid-template-columns: 1fr; gap: 7px; }
+      .report-kpi {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+      }
+      .report-kpi small { margin-bottom: 0; }
+      .report-kpi strong { font-size: 11.5px; text-align: right; }
+      .report-foot { padding: 10px 2px 2px 2px; font-size: 11px; }
+
+      section.sec { padding: 46px 0; }
+      .sec-head { margin-bottom: 22px; }
+      .sec-head h2 { font-size: clamp(22px, 6vw, 27px); }
+      .sec-head p { font-size: 14.5px; }
+
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; gap: 14px; }
+      .grid-3 > .card:last-child:nth-child(odd) { grid-column: auto; }
+      .card { padding: 18px 16px; border-radius: 13px; }
+      .price-card { padding: 20px 18px; border-radius: 14px; }
+
+      /* Mobile Comparison Cards (zero horizontal overflow!) */
+      .table-wrap {
+        overflow: visible;
+        border: none;
+        background: transparent;
+        border-radius: 0;
+      }
+      table.cmp, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: 100%; }
+      table.cmp thead { display: none; }
+      table.cmp { background: transparent; font-size: 13.5px; }
+      table.cmp tbody tr {
+        background: var(--bg-card);
+        border: 1px solid var(--border-dark);
+        border-radius: 13px;
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+      table.cmp tbody tr:last-child { margin-bottom: 0; }
+      table.cmp td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      table.cmp td:first-child {
+        background: #0a1426;
+        color: #ffffff;
+        font-size: 14px;
+        border-bottom: 1px solid var(--border-dark);
+      }
+      table.cmp td:last-child {
+        border-bottom: none;
+        background: rgba(14, 165, 233, 0.11);
+      }
+      .cmp-mobile-lbl { display: block; }
+      table.cmp td:last-child .cmp-mobile-lbl { color: var(--cyan-400); }
+
+      /* Charter & Contact on Mobile */
+      .charter { padding: 20px 16px; border-radius: 14px; gap: 18px; }
+      .charter-ctas { flex-direction: column; gap: 10px; }
+      .charter-ctas .btn { width: 100%; min-height: 46px; }
+      .hq-list { font-size: 13.5px; line-height: 1.75; }
+
+      /* Footer on Mobile */
+      footer { padding: 28px 0 34px 0; font-size: 12.5px; }
+      .footer-grid { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .footer-links { gap: 4px 16px; }
+    }
+
+    /* Ultra-small Phones (<= 360px) */
+    @media (max-width: 360px) {
+      .container { padding: 0 12px; }
+      .brand { font-size: 13.5px; gap: 7px; }
+      .brand svg { width: 24px; height: 30px; }
+      .lang-btn { min-width: 36px; padding: 8px 9px; font-size: 11px; }
+      .menu-toggle { width: 40px; height: 40px; }
+      .hero h1 { font-size: 24px; }
     }
   </style>
 </head>
@@ -401,18 +767,18 @@
   <!-- NAVBAR -->
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#top" class="brand">
+      <a href="#top" class="brand" aria-label="ARGUS by Antarctic Lab">
         <svg viewBox="0 0 120 150" width="28" height="35" aria-hidden="true">
           <polygon points="10,20 55,14 70,22 66,34 45,35" fill="#FFFFFF"/>
           <polygon points="44,39 67,39 86,68 95,108 82,118 76,142 40,142 34,118 22,108 32,68" fill="#FFFFFF"/>
           <polygon points="55,44 71,62 55,126 39,62" fill="#060B16"/>
           <polygon points="43,36 68,36 55,43" fill="#38BDF8"/>
         </svg>
-        <span>ARGUS</span>
+        <span class="brand-name">ARGUS</span>
         <span class="sub">BY ANTARCTIC LAB</span>
       </a>
 
-      <nav class="links">
+      <nav class="links" aria-label="Primary navigation">
         <a href="#architecture"><span class="lang-en">Architecture</span><span class="lang-es">Arquitectura</span></a>
         <a href="#sovereign-ai"><span class="lang-en">Sovereign AI</span><span class="lang-es">IA Soberana</span></a>
         <a href="#compliance"><span class="lang-en">NIS2 &amp; DORA</span><span class="lang-es">NIS2 y DORA</span></a>
@@ -425,10 +791,44 @@
           <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
         </div>
-        <a href="/demo-report.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+        <a href="/demo-report.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-pdf-btn">
           <span class="lang-en">Sample PDF</span>
           <span class="lang-es">Ver PDF Demo</span>
         </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer" onclick="toggleMobileMenu()">
+          <svg id="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <svg id="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile & Tablet Collapsible Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="container">
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="#architecture" onclick="closeMobileMenu()"><span class="lang-en">Architecture</span><span class="lang-es">Arquitectura</span><span>→</span></a>
+          <a href="#sovereign-ai" onclick="closeMobileMenu()"><span class="lang-en">Sovereign AI</span><span class="lang-es">IA Soberana</span><span>→</span></a>
+          <a href="#compliance" onclick="closeMobileMenu()"><span class="lang-en">NIS2 &amp; DORA</span><span class="lang-es">NIS2 y DORA</span><span>→</span></a>
+          <a href="#pricing" onclick="closeMobileMenu()"><span class="lang-en">Pricing</span><span class="lang-es">Planes</span><span>→</span></a>
+          <a href="#contact" onclick="closeMobileMenu()"><span class="lang-en">Contact</span><span class="lang-es">Contacto</span><span>→</span></a>
+        </nav>
+        <div class="mobile-drawer-cta">
+          <a href="/demo-report.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-block" onclick="closeMobileMenu()">
+            <span class="lang-en">Download Sample A–F Report (PDF)</span>
+            <span class="lang-es">Descargar Informe Demo (PDF)</span>
+          </a>
+          <a href="https://calendly.com/andreumartintorres-amt/new-meeting" target="_blank" rel="noopener" class="btn btn-ghost btn-block" onclick="closeMobileMenu()">
+            <span class="lang-en">Request Authorized Pilot</span>
+            <span class="lang-es">Solicitar Piloto Autorizado</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -436,7 +836,7 @@
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="container hero-grid">
-      <div>
+      <div class="hero-copy">
         <div class="eyebrow">
           <span class="lang-en">European B2B SaaS · Sovereign AI DevSecOps &amp; Compliance</span>
           <span class="lang-es">SaaS B2B Europeo · DevSecOps e IA Soberana Privada</span>
@@ -475,16 +875,16 @@
       <div class="report-mock">
         <div class="report-sheet">
           <div class="report-top">
-            <div>
-              <div style="font-size:8.5px;color:#38bdf8;font-weight:800;letter-spacing:0.1em;">ANTARCTIC LAB · ARGUS EXECUTIVE REPORT</div>
-              <div style="font-size:14px;font-weight:800;margin-top:2px;">
+            <div class="report-top-text">
+              <div class="report-brand-kicker">ANTARCTIC LAB · ARGUS EXECUTIVE REPORT</div>
+              <div class="report-title">
                 <span class="lang-en">External Security &amp; NIS2 Diligence Brief</span>
                 <span class="lang-es">Informe Ejecutivo de Perímetro y Diligencia NIS2</span>
               </div>
-              <div style="font-size:10px;color:#cbd5e1;margin-top:2px;">demo.antarcticlab.local · Authorized Non-Destructive Sandbox</div>
+              <div class="report-host">demo.antarcticlab.local · Authorized Non-Destructive Sandbox</div>
             </div>
             <div class="grade-sq">
-              <span style="font-size:24px;line-height:1;">A</span>
+              <span style="font-size:22px;line-height:1;">A</span>
               <span style="font-size:9px;">94/100</span>
             </div>
           </div>
@@ -505,9 +905,9 @@
             <li><span class="badge b-med">MED</span> <strong>HTTP Security Headers:</strong> Ready-to-deploy CSP, X-Frame-Options &amp; Referrer-Policy block.</li>
           </ul>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px 2px 4px;font-size:11.5px;color:#94a3b8;">
-          <span>Generated by ARGUS TRL-6 Engine (34/34 automated tests passing)</span>
-          <a href="/demo-report.pdf" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">Open PDF →</a>
+        <div class="report-foot">
+          <span>Generated by ARGUS TRL-6 Engine (38/38 automated tests passing)</span>
+          <a href="/demo-report.pdf" target="_blank" rel="noopener">Open PDF →</a>
         </div>
       </div>
     </div>
@@ -583,28 +983,58 @@
           <tbody>
             <tr>
               <td><strong>EU Data Residency (NIS2 / DORA / GDPR Art. 32)</strong></td>
-              <td><span class="no-ic">✗</span> Cross-border API egress &amp; sub-processors</td>
-              <td><span class="ok-ic">✓</span> 100% EU-isolated VPC GPU nodes (zero external egress)</td>
+              <td>
+                <span class="cmp-mobile-lbl"><span class="lang-en">Public Third-Party LLM APIs</span><span class="lang-es">APIs Públicas de IA de Terceros</span></span>
+                <span class="no-ic">✗</span> Cross-border API egress &amp; sub-processors
+              </td>
+              <td>
+                <span class="cmp-mobile-lbl">ARGUS Sovereign GPU Stack (vLLM / NVIDIA)</span>
+                <span class="ok-ic">✓</span> 100% EU-isolated VPC GPU nodes (zero external egress)
+              </td>
             </tr>
             <tr>
               <td><strong>Zero External Model Training Guarantee</strong></td>
-              <td><span class="no-ic">✗</span> Contractual / audit friction for DPOs</td>
-              <td><span class="ok-ic">✓</span> Architecturally impossible + ephemeral KV-cache scrub</td>
+              <td>
+                <span class="cmp-mobile-lbl"><span class="lang-en">Public Third-Party LLM APIs</span><span class="lang-es">APIs Públicas de IA de Terceros</span></span>
+                <span class="no-ic">✗</span> Contractual / audit friction for DPOs
+              </td>
+              <td>
+                <span class="cmp-mobile-lbl">ARGUS Sovereign GPU Stack (vLLM / NVIDIA)</span>
+                <span class="ok-ic">✓</span> Architecturally impossible + ephemeral KV-cache scrub
+              </td>
             </tr>
             <tr>
               <td><strong>Authorized CVE &amp; Security Patch Synthesis</strong></td>
-              <td><span class="no-ic">✗</span> False-positive refusals on security code</td>
-              <td><span class="ok-ic">✓</span> Deterministic CISA KEV + open-weights DeepSeek-R1 / Qwen2.5-Coder</td>
+              <td>
+                <span class="cmp-mobile-lbl"><span class="lang-en">Public Third-Party LLM APIs</span><span class="lang-es">APIs Públicas de IA de Terceros</span></span>
+                <span class="no-ic">✗</span> False-positive refusals on security code
+              </td>
+              <td>
+                <span class="cmp-mobile-lbl">ARGUS Sovereign GPU Stack (vLLM / NVIDIA)</span>
+                <span class="ok-ic">✓</span> Deterministic CISA KEV + open-weights DeepSeek-R1 / Qwen2.5-Coder
+              </td>
             </tr>
             <tr>
               <td><strong>Prompt-Injection Protection on Untrusted Telemetry</strong></td>
-              <td><span class="no-ic">✗</span> Raw HTML/header ingestion risk</td>
-              <td><span class="ok-ic">✓</span> Pre-LLM sanitization (<code>sanitize_untrusted_text</code>) + NeMo Guardrails roadmap</td>
+              <td>
+                <span class="cmp-mobile-lbl"><span class="lang-en">Public Third-Party LLM APIs</span><span class="lang-es">APIs Públicas de IA de Terceros</span></span>
+                <span class="no-ic">✗</span> Raw HTML/header ingestion risk
+              </td>
+              <td>
+                <span class="cmp-mobile-lbl">ARGUS Sovereign GPU Stack (vLLM / NVIDIA)</span>
+                <span class="ok-ic">✓</span> Pre-LLM sanitization (<code>sanitize_untrusted_text</code>) + NeMo Guardrails roadmap
+              </td>
             </tr>
             <tr>
               <td><strong>SME &amp; Mid-Market Total Cost of Ownership</strong></td>
-              <td>UpGuard (~$1,667/mo) / Detectify (~€5k/yr)</td>
-              <td><span class="ok-ic">✓</span> 80% lower TCO (&lt;€0.015 inference cost/report with vLLM batching)</td>
+              <td>
+                <span class="cmp-mobile-lbl"><span class="lang-en">Public Third-Party LLM APIs</span><span class="lang-es">APIs Públicas de IA de Terceros</span></span>
+                UpGuard (~$1,667/mo) / Detectify (~€5k/yr)
+              </td>
+              <td>
+                <span class="cmp-mobile-lbl">ARGUS Sovereign GPU Stack (vLLM / NVIDIA)</span>
+                <span class="ok-ic">✓</span> 80% lower TCO (&lt;€0.015 inference cost/report with vLLM batching)
+              </td>
             </tr>
           </tbody>
         </table>
@@ -656,7 +1086,7 @@
         <div class="price-card">
           <div>
             <div class="price-tier">Pack A · Pilot</div>
-            <h3 style="margin-top:6px;">Web Perimeter Checkup</h3>
+            <h3>Web Perimeter Checkup</h3>
             <div class="price-val">€190 <small>one-off</small></div>
             <div class="price-std">Standard rate: €390–€500</div>
             <ul class="price-ul">
@@ -666,13 +1096,13 @@
               <li>20-min prioritized remediation walkthrough</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-ghost btn-sm"><span class="lang-en">Request Pilot A</span><span class="lang-es">Solicitar Pack A</span></a>
+          <a href="#contact" class="btn btn-ghost"><span class="lang-en">Request Pilot A</span><span class="lang-es">Solicitar Pack A</span></a>
         </div>
 
         <div class="price-card featured">
           <div>
             <div class="price-tier">Pack B · Most Popular</div>
-            <h3 style="margin-top:6px;">Checkup + Guided Hardening</h3>
+            <h3>Checkup + Guided Hardening</h3>
             <div class="price-val">€350 <small>one-off</small></div>
             <div class="price-std">Standard rate: €750</div>
             <ul class="price-ul">
@@ -682,13 +1112,13 @@
               <li>Post-fix verification &amp; updated A–F PDF</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-primary btn-sm"><span class="lang-en">Request Pilot B</span><span class="lang-es">Solicitar Pack B</span></a>
+          <a href="#contact" class="btn btn-primary"><span class="lang-en">Request Pilot B</span><span class="lang-es">Solicitar Pack B</span></a>
         </div>
 
         <div class="price-card">
           <div>
             <div class="price-tier">Pack C · Recurring SaaS</div>
-            <h3 style="margin-top:6px;">Argus Vigía 24/7</h3>
+            <h3>Argus Vigía 24/7</h3>
             <div class="price-val">€79 <small>/ mo</small></div>
             <div class="price-std">Standard rate: €149 / mo</div>
             <ul class="price-ul">
@@ -698,13 +1128,13 @@
               <li>Monthly NIS2 &amp; Cyber Insurance PDF vault</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-ghost btn-sm"><span class="lang-en">Start Monitoring</span><span class="lang-es">Activar Vigía 24/7</span></a>
+          <a href="#contact" class="btn btn-ghost"><span class="lang-en">Start Monitoring</span><span class="lang-es">Activar Vigía 24/7</span></a>
         </div>
 
         <div class="price-card" style="border-color:rgba(56,189,248,0.35);">
           <div>
             <div class="price-tier">Enterprise · Sovereign AI</div>
-            <h3 style="margin-top:6px;">DevSecOps Private VPC</h3>
+            <h3>DevSecOps Private VPC</h3>
             <div class="price-val">€490+ <small>/ mo</small></div>
             <div class="price-std">Custom €490–€1,490 / mo</div>
             <ul class="price-ul">
@@ -714,7 +1144,7 @@
               <li>Custom sector LoRA &amp; SIEM webhooks</li>
             </ul>
           </div>
-          <a href="#contact" class="btn btn-ghost btn-sm"><span class="lang-en">Book Architecture Call</span><span class="lang-es">Hablar con Arquitectura</span></a>
+          <a href="#contact" class="btn btn-ghost"><span class="lang-en">Book Architecture Call</span><span class="lang-es">Hablar con Arquitectura</span></a>
         </div>
       </div>
     </div>
@@ -726,15 +1156,15 @@
       <div class="charter">
         <div>
           <div class="sec-kicker" style="color:var(--emerald-400);">Responsible Defensive Auditing Charter</div>
-          <h2 style="font-size:24px;font-weight:850;margin-bottom:10px;">
+          <h2>
             <span class="lang-en">100% Authorized. 100% Non-Destructive. Zero Unauthorized Scanning.</span>
             <span class="lang-es">100 % Autorizado. 100 % No Destructivo. Cero Escaneos sin Permiso.</span>
           </h2>
-          <p style="font-size:14px;color:var(--text-body);margin-bottom:16px;">
+          <p class="charter-copy">
             <span class="lang-en">ARGUS strictly enforces written domain authorization at the software level via <code>CommercialDemoGate</code>. Public demonstrations run exclusively against Antarctic Lab's isolated local sandbox. Contact us in Barcelona to request a sample report or initiate an authorized pilot.</span>
             <span class="lang-es">ARGUS exige autorización escrita verificable a nivel de código mediante <code>CommercialDemoGate</code>. Las demos públicas se ejecutan exclusivamente contra nuestro entorno sandbox local aislado. Contáctanos en Barcelona para solicitar una demo o iniciar un piloto autorizado.</span>
           </p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <div class="charter-ctas">
             <a href="mailto:andreu@argussec.eu?subject=ARGUS%20Authorized%20Pilot%20Inquiry" class="btn btn-primary">andreu@argussec.eu</a>
             <a href="https://calendly.com/andreumartintorres-amt/new-meeting" target="_blank" rel="noopener" class="btn btn-ghost">
               <span class="lang-en">Book 15-Min Technical Demo</span>
@@ -743,14 +1173,14 @@
           </div>
         </div>
 
-        <div class="card" style="background:#0b1220;border-color:var(--border-dark);">
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:var(--cyan-400);text-transform:uppercase;margin-bottom:10px;">Antarctic Lab · HQ</div>
-          <div style="font-size:14px;line-height:1.85;color:var(--text-body);">
-            <div><strong style="color:#fff;">Product:</strong> ARGUS Sovereign AI DevSecOps</div>
-            <div><strong style="color:#fff;">Founder:</strong> Andreu Martín Torres</div>
-            <div><strong style="color:#fff;">Location:</strong> Barcelona, Spain (EU)</div>
-            <div><strong style="color:#fff;">Email:</strong> <a href="mailto:andreu@argussec.eu" style="color:var(--cyan-400);">andreu@argussec.eu</a></div>
-            <div><strong style="color:#fff;">Phone:</strong> +34 654 101 013</div>
+        <div class="card hq-card">
+          <div class="hq-kicker">Antarctic Lab · HQ</div>
+          <div class="hq-list">
+            <div><strong>Product:</strong> ARGUS Sovereign AI DevSecOps</div>
+            <div><strong>Founder:</strong> Andreu Martín Torres</div>
+            <div><strong>Location:</strong> Barcelona, Spain (EU)</div>
+            <div><strong>Email:</strong> <a href="mailto:andreu@argussec.eu">andreu@argussec.eu</a></div>
+            <div><strong>Phone:</strong> <a href="tel:+34654101013">+34 654 101 013</a></div>
           </div>
         </div>
       </div>
@@ -780,6 +1210,24 @@
       document.getElementById('btn-es').classList.toggle('active', lang === 'es');
       try { localStorage.setItem('argus_lang', lang); } catch (e) {}
     }
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const toggle = document.getElementById('menu-toggle');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+      const isOpen = drawer.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      iconMenu.style.display = isOpen ? 'none' : 'block';
+      iconClose.style.display = isOpen ? 'block' : 'none';
+    }
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer || !drawer.classList.contains('open')) return;
+      toggleMobileMenu();
+    }
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 960) closeMobileMenu();
+    });
     (function () {
       const params = new URLSearchParams(window.location.search);
       const q = params.get('lang');
